@@ -1,101 +1,188 @@
 # ORYN — Product Direction
 
-**Working brand:** ORYN  
+**Brand:** ORYN  
 **Tagline:** Watch the Markets Closely.  
+**Hackathon:** CoinGecko × Solana Long Tail — Analytics, Data & Media  
 **Status:** Product direction established; implementation details remain open.
 
 ## 1. The problem
-Users who want to follow selected assets often have to repeatedly open applications, search for instruments, inspect prices and charts, compare information and decide whether something deserves attention. A dashboard can present information, but it still leaves much of the monitoring and interpretation work to the user.
 
-ORYN's purpose is to perform ongoing monitoring for the user and proactively deliver concise, useful information when market conditions warrant attention.
+People who follow tokenised assets often have to search across market pages, charts and sources, compare prices and decide whether a movement deserves attention. Raw prices alone do not explain the scale, timing or context of a change.
+
+ORYN performs ongoing monitoring and turns sourced market observations into understandable analysis, reports and notifications. It helps users see what changed and why the movement may deserve attention, without requiring them to continuously inspect dashboards.
 
 ## 2. Product proposition
-ORYN is a paid, personalised monitoring and notification service for selected real-world and tokenised assets. Users choose what they want monitored. ORYN watches those selections, identifies notable developments and delivers notifications and periodic reports.
 
-The product is not intended to be an automated trading system. It informs the user; the user independently decides whether to act and where to execute a trade.
+ORYN is a proactive market-monitoring and insight service for selected real-world and tokenised assets. Users choose what they want monitored. ORYN uses CoinGecko as its core market-data source, identifies notable developments, prepares clear analytical outputs and delivers timely notifications and recurring reports.
+
+The Analytics, Data & Media expression of ORYN is not simply a price-alert screen. Its outputs should be useful to read, understand and share: asset comparisons, weekly performance reports, event summaries and appropriately attributed charts.
+
+ORYN is not an automated trading system. It informs; the user independently decides whether to act and where to execute a trade.
 
 ## 3. Core user journey
-1. **Select:** the user chooses the assets they want ORYN to monitor.
-2. **Monitor:** ORYN obtains relevant market data from supported sources.
-3. **Detect:** ORYN identifies unusual price behaviour or other approved conditions.
-4. **Notify:** ORYN sends an immediate, understandable notification when an event warrants attention.
-5. **Review:** the user receives a detailed weekly report for each selected product.
-6. **Personalise:** after reviewing the report, the user may set specific price conditions.
-7. **Continue:** ORYN monitors the selected products and sends alerts when those user-defined conditions are met.
+
+1. **Select:** the user chooses an asset case to monitor.
+2. **Connect:** the user connects a Solana wallet for account identification and the report-record workflow.
+3. **Observe:** ORYN obtains relevant market observations through CoinGecko.
+4. **Analyse:** ORYN validates instrument identity and data quality, then calculates changes, ranges, comparisons and unusual movements.
+5. **Explain:** ORYN presents the evidence and explains which documented rule identified the event.
+6. **Report:** ORYN creates a readable, shareable asset report and records its report reference on Solana.
+7. **Notify:** ORYN sends a concise notification when an event warrants attention.
+8. **Personalise:** after reviewing a report, the user may set a specific price condition.
 
 ## 4. Initial MVP asset cases
 
-The MVP will demonstrate two distinct asset cases. They are not one underlying asset and one tokenised version of that same asset.
+The MVP demonstrates two distinct asset cases. They are not one underlying asset and one tokenised version of that same asset.
 
 ### 4.1 NVIDIA tokenised stock
+
 - Underlying reference: NVIDIA Corporation's listed common stock (NVDA).
 - Tokenised instrument: one selected tokenised representation that references NVIDIA stock.
-- ORYN should compare the underlying equity reference with the selected tokenised instrument, while separately monitoring the token's own trading price, liquidity and market activity where data is available.
-- The issuer, exact token product, network/contract and venue are not yet selected.
+- ORYN will monitor the underlying equity reference and tokenised instrument separately.
+- Comparative analysis must account for the instrument's economic reference, currency, market hours, timestamps, liquidity and data freshness.
+- The issuer, exact token product, network/contract and supported venue are not yet selected.
 
 ### 4.2 Gold-backed tokenised asset
+
 - Underlying reference: a clearly defined gold spot/reference price and unit.
 - Tokenised instrument: one selected gold-backed token.
-- ORYN should compare the gold reference with the token's market price after normalising denomination, such as fine troy ounces versus grams, and recording the token's stated backing/issuer information.
-- The issuer, exact token product, network/contract and venue are not yet selected.
+- ORYN will monitor the gold reference and tokenised instrument separately.
+- Comparative analysis must normalise denomination, such as fine troy ounces versus grams, and identify the token's issuer and stated backing.
+- The issuer, exact token product, network/contract and supported venue are not yet selected.
 
-The two cases allow the same monitoring framework to be tested against a tokenised equity and a tokenised commodity. Their legal and economic structures are different and must not be treated as interchangeable.
+These cases test the same monitoring and analytics workflow against tokenised equity and tokenised commodity structures. Their legal and economic characteristics must not be treated as interchangeable.
 
-## 5. Notification model
+## 5. Data and analytics outputs
 
-### 5.1 Automatic market alerts
-Users should not need to predict every event by entering a price threshold. ORYN should detect unusual movements using contextual measures such as recent averages, percentage changes over defined intervals, historical volatility and relevant comparison data.
+CoinGecko must drive the product's core observations and calculations. Exact endpoints and fields will be selected after the instruments are confirmed and API access is tested.
 
-A price decline or rise is an observation, not automatically a buying or selling recommendation. Notifications should explain what was observed and why it was flagged. Where news is available, it may be presented as a possible related development, without asserting causation unless supported.
+### 5.1 Market observations
 
-### 5.2 Weekly asset report
-For each monitored product, ORYN should provide a detailed beginning-of-week and end-of-week comparison. The report should also capture important events during the week so that a sharp fall followed by a recovery is not hidden by the closing price.
+For each supported instrument, retain as available:
+
+- instrument identity and CoinGecko identifier;
+- price and quote currency;
+- observation timestamp and retrieval timestamp;
+- market/listing context;
+- available volume, liquidity, pool or trading-activity measures;
+- source and data-freshness status.
+
+Do not infer instrument equivalence from ticker similarity. Do not substitute missing values with zero.
+
+### 5.2 Comparative analytics
+
+For each selected asset case, ORYN should present:
+
+- underlying reference price and tokenised-instrument price separately;
+- absolute and percentage movement over the selected period;
+- opening/closing values and timestamps;
+- weekly high and low;
+- significant intra-week rises and falls;
+- relevant deviation between reference and tokenised market prices, only where units, currencies and instruments are comparable;
+- liquidity/market-activity context where reliable data is available.
+
+A deviation is an observed market relationship, not automatically an arbitrage opportunity or evidence of mispricing.
+
+### 5.3 Automatic market-event detection
+
+Users should not need to predict every event by entering a price threshold. ORYN should identify unusual movements using documented contextual measures such as percentage changes over defined intervals, recent averages, historical ranges and volatility where the data supports them.
+
+Every flagged event should show:
+- what changed;
+- over which period;
+- the measured value or percentage;
+- the comparison baseline;
+- the observation/source timestamps;
+- the rule that triggered the event;
+- data-quality or freshness limitations.
+
+A price decline or rise is an observation, not a buying or selling recommendation. News or external context may be shown as a possible related development, but temporal proximity alone does not establish causation.
+
+### 5.4 Weekly asset report
+
+For each monitored product, ORYN should create a readable report comparing beginning- and end-of-week status and capturing important intra-week events, so a sharp fall followed by a recovery is not hidden by the closing price.
 
 Proposed report elements:
-- Opening and closing reference prices and timestamps.
-- Absolute and percentage change.
-- Weekly high and low.
-- Significant rises or falls during the week.
-- Comparison with an appropriate recent average or historical range.
-- Relevant news or developments, where reliable information is available.
-- Separate presentation of underlying reference price and tokenised-instrument price.
-- For gold, the unit and denomination used in every comparison.
-- For NVIDIA, the token issuer and exact instrument identity.
+- opening and closing reference prices and timestamps;
+- absolute and percentage change;
+- weekly high and low;
+- significant intra-week movements;
+- comparison with a suitable recent average or historical range;
+- tokenised-instrument and underlying-reference comparison;
+- liquidity/market-activity context where supported;
+- concise evidence-led interpretation;
+- charts and source attribution.
 
-The reporting week, timezone, delivery time and reference-price methodology are open implementation decisions.
+The reporting week, timezone, delivery time and reference-price methodology remain open implementation decisions.
 
-### 5.3 User-defined price alerts
-After reviewing a report, users may configure a price condition for a selected instrument, for example, notify when a tokenised asset reaches or falls below a specified price. The exact trigger semantics, crossing behaviour, repeat notifications and alert limits must be specified.
+### 5.5 Shareable data stories
 
-The price of a tokenised representation must not be confused with the price of its underlying asset. The user must be able to understand which instrument the alert applies to.
+Reports should be understandable outside the application. The product should support concise summaries and charts that communicate the key observation, period, comparison and limitations. Any narrative must be traceable to the underlying observations and must not claim unsupported causes.
 
-## 6. Commercial model
-The proposed model charges for a defined monitoring allowance. Users can monitor a specified number of selected products under their paid plan; additional monitored products require additional payment or a higher allowance.
+A report generator or report view is part of the tool; a one-off article or video without a working application is not the product.
 
-The value being sold is ongoing monitoring and notification, not merely repeated searches or access to a dashboard. Pricing, billing periods, plan limits, cancellation and payment-provider choices remain open.
+### 5.6 User-defined price alerts
 
-## 7. Data and platform direction
-CoinGecko is the initial core market-data source. Binance is the first reference trading-platform integration, not the exclusive platform dependency. Additional platforms may be integrated through provider-specific connectors and carefully verified instrument mappings, subject to API access, technical compatibility and data-use rights.
+After reviewing a report, users may configure a price condition for a selected instrument. The alert must identify whether it applies to the underlying reference or the tokenised instrument. Trigger crossing, repeat and expiry semantics remain open.
 
-The long-term product should remain blockchain-agnostic. Solana is an initial implementation context for wallet connection and evaluation records, not a permanent restriction on supported chains.
+## 6. Solana integration
 
-## 8. User experience principles
-- Notifications are the primary delivery experience; a dashboard must not become the centre of the product.
-- Keep configuration understandable and minimal.
-- Explain why an alert was sent.
-- Show timestamps, source and data freshness.
-- Avoid excessive or duplicate notifications.
-- Do not present uncertain data or possible explanations as established facts.
-- Do not execute trades or imply guaranteed outcomes.
+Solana is an integral part of the hackathon implementation, not a passing reference.
 
-## 9. Open product questions
+The intended workflow is:
+- connect a Solana wallet using a supported wallet standard;
+- use a signing challenge or equivalent safe mechanism where authentication is required;
+- create an on-chain evaluation record associated with the generated report;
+- retain the actual report off-chain for the agreed 24-hour period;
+- allow the user to inspect the record and retrieve/verify the report while it is available.
+
+The proposed record contains a report identifier, asset reference, timestamp, wallet/public address and report-content hash, subject to final schema and privacy review. The report itself and sensitive user information are not stored on-chain by default. A hash supports integrity checking, not proof of factual truth.
+
+The application must never request or store wallet seed phrases or private keys. The exact Solana program/transaction approach, account model, transaction costs and report-expiry semantics require implementation and testing.
+
+## 7. Analytics, Data & Media user experience
+
+The main product experience remains proactive monitoring and readable reports, not a dashboard that users must constantly inspect.
+
+For the hackathon demonstration, the interface should make the analytical work immediately visible:
+- selected asset and instrument identities;
+- CoinGecko-sourced observations and timestamps;
+- comparative price chart with explicit units/currencies;
+- weekly movement and intra-week event markers;
+- short explanation of the event and detection rule;
+- shareable report output with CoinGecko attribution;
+- Solana wallet and evaluation-record status.
+
+A compact analytical view is appropriate for evidence and exploration. It should support the report/notification experience rather than replace it.
+
+## 8. Commercial model
+
+The longer-term direction is a paid monitoring allowance: users monitor a defined number of selected products, with additional products requiring additional payment or a higher allowance. Pricing, billing, plan limits and payment provider remain open.
+
+Hackathon access to CoinGecko data is for the hackathon project and is subject to the sponsor's access terms. It must not be treated as permission to resell raw CoinGecko data or bypass plan limits.
+
+## 9. Security, reliability and data rights
+
+- Keep CoinGecko credentials server-side where applicable and out of source control.
+- Attribute CoinGecko data wherever shown, following its attribution guide.
+- Verify endpoint entitlements, rate limits and permitted data use.
+- Validate data freshness, timestamps, units and quote currencies.
+- Do not treat missing data as zero.
+- Keep the full report off-chain.
+- Never collect seed phrases or private keys.
+- Separate observed facts from interpretation and possible explanations.
+- Prevent duplicate notifications and evaluation records.
+- Do not imply that API access automatically grants rights to redistribute data in paid reports.
+
+## 10. Open product questions
+
 - Which exact NVIDIA tokenised-stock product and issuer will be selected?
 - Which exact gold-backed token and issuer will be selected?
 - Which reference-price source and unit will be used for gold?
-- Which CoinGecko and trading-platform endpoints are available and permitted?
+- Which CoinGecko endpoints and fields are available for each selected instrument?
+- What Solana program/transaction model and wallet standard will be implemented?
+- What are the report-record schema and 24-hour expiry semantics?
 - What detection rules and severity levels should trigger automatic alerts?
-- What is the reporting-week boundary and delivery schedule?
+- What is the reporting-week boundary, timezone and delivery time?
 - Which notification channels are included in the first release?
-- How will monitoring allowances and additional products be priced?
-- What is the exact role of wallet authentication and on-chain evaluation records in the initial user journey?
-- How will the 24-hour off-chain report retention period be measured and enforced?
+- What API data-use rights apply to displayed and shareable reports?
