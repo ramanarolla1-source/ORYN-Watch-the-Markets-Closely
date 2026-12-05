@@ -1,9 +1,9 @@
 # ORYN
 ### Watch the Markets Closely.
 
-ORYN is a proactive market-monitoring and market-insight product built for the CoinGecko × Solana Long Tail: Analytics, Data & Media track.
+ORYN is a **subscription-based market-monitoring Webhook service** built for the CoinGecko × Solana Long Tail: Analytics, Data & Media track.
 
-It turns CoinGecko market data into understandable observations, comparative analytics, event explanations, recurring asset reports and timely notifications. Instead of asking users to repeatedly search charts and interpret raw numbers, ORYN monitors selected assets and brings important developments to their attention.
+Users subscribe to monitor a selected number of assets. ORYN watches those assets in the background, analyses CoinGecko market data and proactively delivers evidence-backed market events to the user's configured Webhook endpoint and supported notification destinations. It also produces weekly analytical reports and user-configured price alerts. The value is that users do not have to repeatedly search charts or keep checking dashboards.
 
 > **The product promise:** market data should explain what is happening, why it deserves attention, and what changed—not merely display another price.
 
@@ -28,6 +28,14 @@ The two cases let ORYN demonstrate how one monitoring and analytics workflow han
 6. **Personal price conditions:** after reviewing a report, users can configure a specific price condition and receive an alert when it is met.
 
 ORYN does not execute trades or make automatic buy/sell decisions. It informs; the user decides independently.
+
+## Subscription and Webhook delivery
+
+ORYN is offered as a subscription-based monitoring service. A subscription includes an allowance for a defined number of monitored assets/products; monitoring additional assets requires a higher allowance or additional payment. Exact prices, tiers and billing mechanics remain to be validated against data-provider and infrastructure costs.
+
+Users configure a destination endpoint to receive ORYN event payloads. ORYN's own monitoring and event-delivery infrastructure evaluates market observations and sends notifications; CoinGecko is the market-data source, not the Webhook delivery service. Payloads should include the asset/instrument identity, event type, measured movement, observation period, source timestamp, data-freshness status and a report/evidence reference. Delivery must support secure endpoint configuration, authentication/signing, retries, duplicate suppression and delivery status.
+
+The Webhook is a core product interface, not a passing technical integration. The user-facing reports and notification experience explain the data behind each event; the Webhook makes the same intelligence actionable in the user's own systems.
 
 ## CoinGecko API: how the data drives ORYN
 
@@ -72,7 +80,7 @@ The planned three-minute story:
 3. **Explain the movement:** show the calculated weekly change, range and significant intra-week events; distinguish observations from possible explanations.
 4. **Read the output:** generate a concise, shareable asset report with a chart and clear CoinGecko attribution.
 5. **Show the Solana connection:** connect a Solana wallet and create or inspect the on-chain record associated with the report.
-6. **Close with user value:** show how an automatic event notification or user-defined price condition removes the need to keep checking a dashboard.
+6. **Show the Webhook value:** demonstrate an ORYN-generated event delivered to a configured endpoint, then show the readable report and how a subscription controls the number of monitored assets.
 
 The visual interface may include charts and an analytics view for the demonstration, but ORYN remains notification- and report-led rather than dashboard-first.
 
