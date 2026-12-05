@@ -5,7 +5,7 @@
 
 ## 1. MVP objective
 
-Demonstrate an end-to-end product that uses CoinGecko as its core market-data source, turns market observations into useful analytics and readable/shareable reports, and uses Solana meaningfully to associate an evaluation record with each report.
+Demonstrate an end-to-end **subscription-based market-monitoring Webhook service** that uses CoinGecko as its core market-data source, turns market observations into useful analytics and readable/shareable reports, pushes event payloads to a configured destination and uses Solana meaningfully to associate an evaluation record with each report.
 
 The product must solve a real monitoring problem. It should not be a static mock-up, a one-off article, a repackaged Builder Kit recipe or a dashboard that merely displays raw prices.
 
@@ -87,12 +87,18 @@ Final schema must be reviewed for privacy, cost, account model and retrieval req
 
 Wallet connection and on-chain recording are acceptance requirements for the hackathon build, not optional future enhancements. Do not mark them complete until tested on the selected Solana network.
 
-## 6. Core monitoring experience
+## 6. Subscription and Webhook monitoring experience
 
-- Automatic alerts for unusual market movements without requiring a user-entered threshold.
+- A subscription allowance defines the number of assets/products a user may monitor.
+- Users select assets within that allowance and configure a destination Webhook endpoint.
+- ORYN's own monitoring service detects unusual market movements without requiring a user-entered threshold and pushes an evidence-backed event payload to the configured endpoint.
 - Weekly report for each selected product, including opening/closing comparison and significant intra-week movements.
-- User-configured price alerts, available after report review.
+- User-configured price conditions, available after report review, also generate event deliveries.
+- The payload should identify the instrument, event type, measured change, comparison period, source timestamp, freshness and report/evidence reference.
+- Endpoint configuration must address authentication/signing, retries, duplicate suppression and delivery status.
 - No automated trade execution.
+
+Subscription prices, tiers, billing, destination limits and payload quotas are not frozen; validate them against actual API and infrastructure costs.
 
 ## 7. Explicit non-goals for the hackathon MVP
 
@@ -138,6 +144,9 @@ The hackathon build should not be considered complete until tests demonstrate:
 10. Report hash verification against the off-chain report during its 24-hour availability period.
 11. Correct handling of stale, missing, delayed or conflicting data.
 12. A working end-to-end demo that can be run from README instructions.
+13. A user can configure a Webhook destination and receive a real ORYN-generated event payload.
+14. The payload contains traceable event evidence and the delivery result is recorded.
+15. The subscription/monitoring allowance is visible in the product flow, even if hackathon billing is simulated rather than charged.
 
 ## 10. Submission readiness checklist
 
@@ -162,5 +171,6 @@ The hackathon build should not be considered complete until tests demonstrate:
 - Exact 24-hour report expiry semantics.
 - Detection windows, statistical rules and alert severity.
 - Weekly reporting period timezone, start/end and delivery time.
-- Notification channel(s).
+- Webhook payload schema, endpoint authentication/signing, retry and duplicate-delivery policy.
+- Subscription tiers, billing frequency, monitoring allowance, destination limits and payload quotas.
 - Hosting, persistence, scheduling and operating-cost limits.
