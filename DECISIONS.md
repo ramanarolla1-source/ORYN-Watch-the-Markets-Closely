@@ -81,6 +81,14 @@ The product remains report- and notification-led. A compact analytical view supp
 **Status:** Agreed working approach  
 **Decision:** Establish product documentation and agree architecture before implementing application code. Build and validate a narrow end-to-end workflow before expanding features.
 
+## D-016 — Subscription-based Webhook product
+**Status:** Agreed product direction; commercial and delivery specifications open  
+**Decision:** ORYN is a subscription-based market-monitoring Webhook service, not merely a dashboard or generic notification application. Subscribers select assets/products within a monitoring allowance. ORYN's own monitoring and analytics infrastructure detects relevant market events and pushes evidence-backed payloads to user-configured Webhook endpoints.
+
+The Webhook delivery capability is a core product interface. Readable weekly reports and user-facing notifications explain the market intelligence behind the payloads. CoinGecko supplies market data; ORYN operates its own monitoring, event generation and Webhook delivery infrastructure. ORYN does not rely on CoinGecko Webhooks.
+
+Additional monitored assets require a higher subscription allowance or additional payment. Exact pricing, tiers, billing mechanics, endpoint limits, payload quotas, authentication/signing, retry and duplicate-delivery semantics remain open pending cost and implementation validation.
+
 ---
 
 ## Open decisions register
@@ -95,4 +103,5 @@ The product remains report- and notification-led. A compact analytical view supp
 8. Weekly reporting period, timezone and delivery time.
 9. Notification channel(s) for the first release.
 10. Hosting, database, scheduler, queue and operating-cost limits.
-11. Exact scope of any developer-facing Webhook/API; not required to displace the user-facing analytics and report experience.
+11. Webhook payload schema, endpoint authentication/signing, retry, idempotency and delivery-status requirements.
+12. Subscription tiers, billing frequency, monitoring allowances, destination limits and payload quotas.
