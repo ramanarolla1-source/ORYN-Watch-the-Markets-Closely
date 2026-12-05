@@ -14,16 +14,21 @@ ORYN is designed around proactive monitoring and useful notifications, rather th
 5. After reviewing the report, the user may configure personal price alerts.
 6. ORYN continues monitoring and notifies the user when those conditions are met.
 
+## Initial MVP assets
+The MVP will use two distinct asset cases:
+
+- **NVIDIA (NVDA):** the underlying listed equity and a selected tokenised NVIDIA-stock representation.
+- **Gold:** the underlying gold reference price and a selected tokenised gold representation.
+
+These are two separate asset cases, not one underlying asset paired with a single token. Each case will compare its underlying reference with its own tokenised representation. The specific token issuers, products, contracts/networks and supported venues remain to be selected after data-coverage and identity checks.
+
 ## Initial MVP direction
-- One underlying real-world asset (RWA) and one corresponding tokenised representation.
 - CoinGecko as the initial core market-data source.
 - Binance as the initial reference trading-platform integration, not an exclusive dependency.
-- Paid monitoring capacity based on a defined number of selected assets, with additional capacity priced separately.
+- Paid monitoring capacity based on a defined number of selected products, with additional monitored products priced separately.
 - Automatic alerts for unusual market movements, without requiring users to define thresholds in advance.
-- A detailed weekly report comparing the beginning- and end-of-week status, including important movements during the week.
+- A detailed weekly report for each selected product, comparing beginning- and end-of-week status and showing significant intra-week movements.
 - Optional user-defined price alerts, which can be configured after reviewing the weekly report.
-
-The exact asset, token, supported data fields, alert rules, report schedule, pricing and notification channels remain to be specified and validated.
 
 ## Product principles
 - **User attention is valuable:** ORYN should monitor in the background and notify only when information deserves attention.
