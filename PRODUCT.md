@@ -13,7 +13,7 @@ ORYN performs ongoing monitoring and turns sourced market observations into unde
 
 ## 2. Product proposition
 
-ORYN is a proactive market-monitoring and insight service for selected real-world and tokenised assets. Users choose what they want monitored. ORYN uses CoinGecko as its core market-data source, identifies notable developments, prepares clear analytical outputs and delivers timely notifications and recurring reports.
+ORYN is a **subscription-based market-monitoring Webhook service** for selected real-world and tokenised assets. Users choose what they want monitored within their subscription allowance. ORYN uses CoinGecko as its core market-data source, identifies notable developments and proactively pushes evidence-backed events to user-configured Webhook endpoints. It also prepares clear analytical outputs, recurring weekly reports and user-facing notifications.
 
 The Analytics, Data & Media expression of ORYN is not simply a price-alert screen. Its outputs should be useful to read, understand and share: asset comparisons, weekly performance reports, event summaries and appropriately attributed charts.
 
@@ -21,14 +21,14 @@ ORYN is not an automated trading system. It informs; the user independently deci
 
 ## 3. Core user journey
 
-1. **Select:** the user chooses an asset case to monitor.
-2. **Connect:** the user connects a Solana wallet for account identification and the report-record workflow.
-3. **Observe:** ORYN obtains relevant market observations through CoinGecko.
-4. **Analyse:** ORYN validates instrument identity and data quality, then calculates changes, ranges, comparisons and unusual movements.
-5. **Explain:** ORYN presents the evidence and explains which documented rule identified the event.
-6. **Report:** ORYN creates a readable, shareable asset report and records its report reference on Solana.
-7. **Notify:** ORYN sends a concise notification when an event warrants attention.
-8. **Personalise:** after reviewing a report, the user may set a specific price condition.
+1. **Subscribe:** the user selects a monitoring allowance that determines how many assets/products can be monitored.
+2. **Select:** the user chooses the asset cases and instruments to monitor within that allowance.
+3. **Configure delivery:** the user registers a destination Webhook endpoint and its delivery/security settings.
+4. **Connect:** the user connects a Solana wallet for account identification and the report-record workflow.
+5. **Observe:** ORYN obtains relevant market observations through CoinGecko.
+6. **Analyse:** ORYN validates instrument identity and data quality, then calculates changes, ranges, comparisons and unusual movements.
+7. **Deliver:** ORYN pushes evidence-backed event payloads to the configured endpoint and creates a readable report, recording its report reference on Solana.
+8. **Review and personalise:** the user reviews weekly reports and may set a specific price condition.
 
 ## 4. Initial MVP asset cases
 
@@ -155,9 +155,13 @@ For the hackathon demonstration, the interface should make the analytical work i
 
 A compact analytical view is appropriate for evidence and exploration. It should support the report/notification experience rather than replace it.
 
-## 8. Commercial model
+## 8. Subscription and Webhook service model
 
-The longer-term direction is a paid monitoring allowance: users monitor a defined number of selected products, with additional products requiring additional payment or a higher allowance. Pricing, billing, plan limits and payment provider remain open.
+ORYN is a subscription-based service. A subscription provides a defined monitoring allowance measured by the number of selected assets/products. Additional monitored assets require a higher allowance or additional payment. This gives users a clear relationship between subscription cost and monitoring coverage.
+
+The Webhook delivery service is part of ORYN's core product proposition: ORYN monitors and analyses market activity, then pushes event payloads to destinations configured by the subscriber. The service should also provide readable weekly reports and user-facing notifications so the intelligence is understandable, not just machine-delivered.
+
+Pricing, tiers, billing frequency, payload limits, retry policy, destination limits and payment provider remain open until API and infrastructure costs are tested.
 
 Hackathon access to CoinGecko data is for the hackathon project and is subject to the sponsor's access terms. It must not be treated as permission to resell raw CoinGecko data or bypass plan limits.
 
@@ -185,4 +189,6 @@ Hackathon access to CoinGecko data is for the hackathon project and is subject t
 - What detection rules and severity levels should trigger automatic alerts?
 - What is the reporting-week boundary, timezone and delivery time?
 - Which notification channels are included in the first release?
+- What Webhook payload schema, endpoint authentication, signing, retry and duplicate-delivery policy will be supported?
+- What subscription tiers, monitoring allowances, billing periods and destination limits will be offered?
 - What API data-use rights apply to displayed and shareable reports?
