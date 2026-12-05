@@ -19,9 +19,15 @@ This file records product directions and decisions discussed for ORYN. Status la
 **Status:** Agreed product direction  
 **Decision:** ORYN is a proactive monitoring and notification service, not a dashboard-first product. The service monitors user-selected assets and sends useful notifications so users do not need to repeatedly search or inspect charts.
 
-## D-004 — Initial asset coverage
-**Status:** Agreed MVP direction  
-**Decision:** Start with one underlying RWA and one corresponding tokenised asset. The exact instruments are not yet selected.
+## D-004 — MVP asset selection
+**Status:** Selected asset categories; exact token instruments pending  
+**Decision:** The MVP will cover two distinct asset cases:
+1. NVIDIA listed equity (NVDA) and one selected tokenised NVIDIA-stock representation.
+2. Gold as the underlying commodity reference and one selected gold-backed tokenised representation.
+
+These are two separate asset cases, not one underlying asset paired with one token. In each case, ORYN will monitor the underlying reference and tokenised instrument separately and compare them only after validating identity, units, currency, timestamps and relevant market conditions.
+
+**Open details:** Exact NVIDIA token issuer/product and exact gold-backed token issuer/product, including network, contract and supported venue, remain to be selected after data-coverage checks.
 
 ## D-005 — Platform neutrality
 **Status:** Agreed product principle  
@@ -33,7 +39,7 @@ This file records product directions and decisions discussed for ORYN. Status la
 
 ## D-007 — Commercial model
 **Status:** Agreed direction; pricing open  
-**Decision:** Paid monitoring includes a defined number of selected assets. Additional monitored assets require additional payment or a higher allowance. Exact pricing and plan structure are not set.
+**Decision:** Paid monitoring includes a defined number of selected products. Additional monitored products require additional payment or a higher allowance. Exact pricing and plan structure are not set.
 
 ## D-008 — Automatic market-movement alerts
 **Status:** Agreed product direction; detection rules open  
@@ -41,7 +47,7 @@ This file records product directions and decisions discussed for ORYN. Status la
 
 ## D-009 — Weekly report
 **Status:** Agreed product direction; schedule open  
-**Decision:** Every monitored asset should receive a detailed weekly report comparing beginning-of-week and end-of-week status. The report should also show significant intra-week movements so that a sharp move followed by a recovery is not hidden. Week boundary, timezone and delivery time are open.
+**Decision:** Every monitored product should receive a detailed weekly report comparing beginning-of-week and end-of-week status. The report should also show significant intra-week movements so that a sharp move followed by a recovery is not hidden. Week boundary, timezone and delivery time are open.
 
 ## D-010 — User-defined price alerts
 **Status:** Agreed product direction; trigger semantics open  
@@ -67,14 +73,16 @@ This file records product directions and decisions discussed for ORYN. Status la
 ---
 
 ## Open decisions register
-1. Exact underlying RWA and tokenised representation.
-2. Exact CoinGecko and reference-platform endpoints, entitlements and data-use rights.
-3. Anomaly detection methodology, observation windows and severity.
-4. Weekly reporting period, timezone and delivery time.
-5. Notification channel(s) for the first release.
-6. User price-alert crossing, repeat and cancellation behaviour.
-7. Monitoring allowance, pricing and payment mechanism.
-8. Wallet authentication standard and evaluation-record schema.
-9. Exact 24-hour report expiry semantics.
-10. Hosting, database, scheduler, queue and operating-cost limits.
-11. Whether a separate developer-facing Webhook/API is part of the first release or a later product phase.
+1. Exact NVIDIA tokenised-stock issuer/product, network, contract and supported venue.
+2. Exact gold-backed token issuer/product, network, contract and supported venue.
+3. Gold reference-price source and unit.
+4. Exact CoinGecko and reference-platform endpoints, entitlements and data-use rights.
+5. Anomaly detection methodology, observation windows and severity.
+6. Weekly reporting period, timezone and delivery time.
+7. Notification channel(s) for the first release.
+8. User price-alert crossing, repeat and cancellation behaviour.
+9. Monitoring allowance, pricing and payment mechanism.
+10. Wallet authentication standard and evaluation-record schema.
+11. Exact 24-hour report expiry semantics.
+12. Hosting, database, scheduler, queue and operating-cost limits.
+13. Whether a separate developer-facing Webhook/API is part of the first release or a later product phase.
