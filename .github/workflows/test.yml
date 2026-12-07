@@ -4,16 +4,27 @@ on:
     branches: ["main", "implementation/**"]
   pull_request:
     branches: ["main"]
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          # Fetch the triggering branch/ref instead of asking Git to fetch the
-          # event's raw object ID directly. This avoids the remote-ref failure
-          # observed on the implementation branch.
-          ref: ${{ github.ref }}
+      # Avoid git clone/fetch here: this repository's server advertises SHA-256
+      # object IDs while the runner's Git client negotiates SHA-1.
+      - name: Download source archive
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOURCE_REF: ${{ github.event.pull_request.head.sha || github.ref_name }}
+        run: |
+          mkdir source
+          curl --fail --location --silent --show-error \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --header "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/tarball/$SOURCE_REF" \
+            | tar -xz --strip-components=1 -C source
+          cp -a source/. .
+          rm -rf source
       - uses: actions/setup-node@v4
         with:
           node-version: 22
