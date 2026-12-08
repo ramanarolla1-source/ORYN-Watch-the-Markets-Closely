@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORYN — Market Monitoring & Webhook Service</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            slate: {
+              850: '#1e293b',
+              900: '#0f172a',
+              950: '#020617'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- Header -->
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="h-9 w-9 rounded-lg bg-gradient-to-tr from-emerald-500 to-cyan-500 flex items-center justify-center font-bold text-slate-950 text-lg shadow-lg shadow-emerald-500/20">
+          O
+        </div>
+        <div>
+          <h1 class="text-lg font-bold tracking-tight text-white flex items-center gap-2">
+            ORYN <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Live Monitoring</span>
+          </h1>
+          <p class="text-xs text-slate-400">Subscription-based market-monitoring webhook service with CoinGecko & Solana</p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-3">
+        <span id="system-status" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse mr-1.5"></span> System Operational
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- Action Toolbar -->
+    <div class="flex flex-col sm:flex-row items-center justify-between bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-xl">
+      <div>
+        <h2 class="text-xl font-bold text-white tracking-tight">Market Analysis & Evaluation Control</h2>
+        <p class="text-sm text-slate-400 mt-1">Execute live asset evaluations, track token spreads, and commit evaluation proofs to Solana.</p>
+      </div>
+      <div class="mt-4 sm:mt-0 flex flex-wrap gap-3">
+        <button onclick="runAnalysis('nvidia')" id="btn-nvda" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-sm rounded-lg shadow-md transition flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+          Run Case A (NVIDIA)
+        </button>
+        <button onclick="runAnalysis('gold')" id="btn-gold" class="px-4 py-2.5 bg-cyan-600 hover:bg-cyan-500 text-white font-medium text-sm rounded-lg shadow-md transition flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          Run Case B (Gold)
+        </button>
+      </div>
+    </div>
+
+    <!-- Grid Cases -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+      <!-- Case A: NVIDIA -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-xl flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+            <div>
+              <span class="text-xs font-semibold tracking-wider text-emerald-400 uppercase">Case A</span>
+              <h3 class="text-lg font-bold text-white">NVIDIA Stock (NVDA) vs. Tokenized Stock</h3>
+            </div>
+            <span id="badge-nvda-anomaly" class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-400 border border-slate-700">Status: Idle</span>
+          </div>
+
+          <div class="py-6 space-y-4">
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-slate-950 p-4 rounded-lg border border-slate-800/80">
+                <span class="text-xs text-slate-400 block">Underlying Equity (NVDA)</span>
+                <span id="nvda-spot" class="text-2xl font-bold text-white mt-1 block">—</span>
+                <span id="nvda-spot-time" class="text-xs text-slate-500 mt-1 block">Awaiting evaluation...</span>
+              </div>
+              <div class="bg-slate-950 p-4 rounded-lg border border-slate-800/80">
+                <span class="text-xs text-slate-400 block">Tokenized Instrument</span>
+                <span id="nvda-token" class="text-2xl font-bold text-white mt-1 block">—</span>
+                <span id="nvda-token-time" class="text-xs text-slate-500 mt-1 block">Awaiting evaluation...</span>
+              </div>
+            </div>
+
+            <div class="bg-slate-950 p-4 rounded-lg border border-slate-800/80 space-y-2">
+              <div class="flex justify-between text-sm">
+                <span class="text-slate-400">Absolute Deviation:</span>
+                <span id="nvda-abs-dev" class="font-semibold text-slate-200">—</span>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span class="text-slate-400">Percentage Deviation:</span>
+                <span id="nvda-pct-dev" class="font-semibold text-slate-200">—</span>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span class="text-slate-400">Report ID:</span>
+                <span id="nvda-report-id" class="font-mono text-xs text-slate-400 truncate max-w-[200px]" title="—">—</span>
+              </div>
+            </div>
+
+            <div class="bg-slate-950 p-4 rounded-lg border border-slate-800/80">
+              <span class="text-xs text-slate-400 block mb-1 font-semibold">Solana Evaluation Hash</span>
+              <span id="nvda-solana" class="font-mono text-xs text-emerald-400 break-all">Not submitted</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="nvda-notes" class="text-xs text-slate-400 italic bg-slate-950/50 p-3 rounded-lg border border-slate-800/50">
+          Click "Run Case A (NVIDIA)" to fetch live market observations and generate comparative report.
+        </div>
+      </div>
+
+      <!-- Case B: Gold -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-xl flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+            <div>
+              <span class="text-xs font-semibold tracking-wider text-cyan-400 uppercase">Case B</span>
+              <h3 class="text-lg font-bold text-white">Gold Spot vs. Gold-Backed Token</h3>
+            </div>
+            <span id="badge-gold-anomaly" class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-400 border border-slate-700">Status: Idle</span>
+          </div>
+
+          <div class="py-6 space-y-4">
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-slate-950 p-4 rounded-lg border border-slate-800/80">
+                <span class="text-xs text-slate-400 block">Gold Spot (Troy Oz)</span>
+                <span id="gold-spot" class="text-2xl font-bold text-white mt-1 block">—</span>
+                <span id="gold-spot-time" class="text-xs text-slate-500 mt-1 block">Awaiting evaluation...</span>
+              </div>
+              <div class="bg-slate-950 p-4 rounded-lg border border-slate-800/80">
+                <span class="text-xs text-slate-400 block">Tokenized Gold (Gram)</span>
+                <span id="gold-token" class="text-2xl font-bold text-white mt-1 block">—</span>
+                <span id="gold-token-time" class="text-xs text-slate-500 mt-1 block">Awaiting evaluation...</span>
+              </div>
+            </div>
+
+            <div class="bg-slate-950 p-4 rounded-lg border border-slate-800/80 space-y-2">
+              <div class="flex justify-between text-sm">
+                <span class="text-slate-400">Normalized Tokenized Price (Troy Oz):</span>
+                <span id="gold-norm-price" class="font-semibold text-slate-200">—</span>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span class="text-slate-400">Unit Normalization Note:</span>
+                <span id="gold-normalization-note" class="text-xs text-cyan-300 font-medium text-right max-w-[220px] truncate" title="—">—</span>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span class="text-slate-400">Percentage Deviation:</span>
+                <span id="gold-pct-dev" class="font-semibold text-slate-200">—</span>
+              </div>
+            </div>
+
+            <div class="bg-slate-950 p-4 rounded-lg border border-slate-800/80">
+              <span class="text-xs text-slate-400 block mb-1 font-semibold">Solana Evaluation Hash</span>
+              <span id="gold-solana" class="font-mono text-xs text-cyan-400 break-all">Not submitted</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="gold-notes" class="text-xs text-slate-400 italic bg-slate-950/50 p-3 rounded-lg border border-slate-800/50">
+          Click "Run Case B (Gold)" to test fine troy ounce to gram normalization and evaluation.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Webhook Testing Card -->
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-xl">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+        <div>
+          <span class="text-xs font-semibold tracking-wider text-purple-400 uppercase">Webhook Delivery</span>
+          <h3 class="text-lg font-bold text-white">Test Webhook Dispatch</h3>
+        </div>
+        <button onclick="testWebhook()" class="px-3.5 py-2 bg-purple-600 hover:bg-purple-500 text-white font-medium text-xs rounded-lg shadow transition cursor-pointer">
+          Dispatch Test Webhook
+        </button>
+      </div>
+      <div class="mt-4 flex items-center space-x-4">
+        <input type="text" id="webhook-url" value="https://example.com/webhook" class="flex-grow bg-slate-950 border border-slate-800 rounded-lg px-4 py-2 text-sm text-slate-200 focus:outline-none focus:border-purple-500" placeholder="https://your-server.com/webhook" />
+        <span id="webhook-result" class="text-xs text-slate-400 font-mono">Status: Ready</span>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800 bg-slate-900/50 py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500 space-y-2">
+      <p id="attribution-notice">Data provided by CoinGecko (https://www.coingecko.com). Used under API terms and conditions.</p>
+      <p>© 2026 ORYN. All rights reserved. Subscription-based market monitoring with Solana proof & Webhook alerting.</p>
+    </div>
+  </footer>
+
+  <!-- Dashboard JavaScript -->
+  <script>
+    async function runAnalysis(caseType) {
+      const isNvda = caseType === 'nvidia';
+      const btn = document.getElementById(isNvda ? 'btn-nvda' : 'btn-gold');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = `<svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white inline" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg> Evaluating...`;
+      btn.disabled = true;
+
+      try {
+        const endpoint = isNvda ? '/api/monitor/nvidia' : '/api/monitor/gold';
+        const payload = isNvda 
+          ? { underlyingBaseline: 130.00, tokenizedBaseline: 130.00, walletAddress: '5G1MockSolanaWalletAddress999' }
+          : { goldSpotBaseline: 2000.00, goldTokenBaseline: 64.00, walletAddress: '5G1MockSolanaWalletAddress999' };
+
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        if (!data.success) throw new Error(data.error || 'Evaluation failed');
+
+        if (isNvda) {
+          const analysis = data.analysis;
+          document.getElementById('nvda-spot').innerText = `$${analysis.comparison.underlyingPrice.toFixed(2)}`;
+          document.getElementById('nvda-spot-time').innerText = `Updated: ${new Date(analysis.underlyingObservation.sourceTimestamp).toLocaleTimeString()}`;
+          document.getElementById('nvda-token').innerText = `$${analysis.comparison.tokenizedPrice.toFixed(2)}`;
+          document.getElementById('nvda-token-time').innerText = `Updated: ${new Date(analysis.tokenizedObservation.sourceTimestamp).toLocaleTimeString()}`;
+          document.getElementById('nvda-abs-dev').innerText = `$${analysis.comparison.absoluteDeviation.toFixed(2)}`;
+          document.getElementById('nvda-pct-dev').innerText = `${analysis.comparison.percentageDeviation > 0 ? '+' : ''}${analysis.comparison.percentageDeviation.toFixed(2)}%`;
+          document.getElementById('nvda-report-id').innerText = data.reportId;
+          document.getElementById('nvda-report-id').title = data.reportId;
+
+          const anomalyBadge = document.getElementById('badge-nvda-anomaly');
+          if (analysis.isAnomalous) {
+            anomalyBadge.className = 'px-2.5 py-1 rounded-full text-xs font-medium bg-red-500/10 text-red-400 border border-red-500/20';
+            anomalyBadge.innerText = '⚠️ Anomaly Detected';
+          } else {
+            anomalyBadge.className = 'px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
+            anomalyBadge.innerText = '✓ Normal Spread';
+          }
+
+          document.getElementById('nvda-solana').innerText = data.solanaRecord ? `Tx: ${data.solanaRecord.txSignature} (Hash: ${data.reportHash.substring(0, 24)}...)` : 'Not submitted';
+          document.getElementById('nvda-notes').innerText = analysis.notes.join(' | ');
+        } else {
+          const analysis = data.analysis;
+          document.getElementById('gold-spot').innerText = `$${analysis.goldSpotObservation.price.toFixed(2)} / oz`;
+          document.getElementById('gold-spot-time').innerText = `Updated: ${new Date(analysis.goldSpotObservation.sourceTimestamp).toLocaleTimeString()}`;
+          document.getElementById('gold-token').innerText = `$${analysis.goldTokenObservation.price.toFixed(2)} / g`;
+          document.getElementById('gold-token-time').innerText = `Updated: ${new Date(analysis.goldTokenObservation.sourceTimestamp).toLocaleTimeString()}`;
+          document.getElementById('gold-norm-price').innerText = `$${analysis.comparison.normalizedTokenizedPrice.toFixed(2)} / oz`;
+          document.getElementById('gold-normalization-note').innerText = analysis.unitNormalizationApplied;
+          document.getElementById('gold-normalization-note').title = analysis.unitNormalizationApplied;
+          document.getElementById('gold-pct-dev').innerText = `${analysis.comparison.percentageDeviation > 0 ? '+' : ''}${analysis.comparison.percentageDeviation.toFixed(2)}%`;
+
+          const anomalyBadge = document.getElementById('badge-gold-anomaly');
+          if (analysis.isAnomalous) {
+            anomalyBadge.className = 'px-2.5 py-1 rounded-full text-xs font-medium bg-red-500/10 text-red-400 border border-red-500/20';
+            anomalyBadge.innerText = '⚠️ Anomaly Detected';
+          } else {
+            anomalyBadge.className = 'px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
+            anomalyBadge.innerText = '✓ Normal Normalized Spread';
+          }
+
+          document.getElementById('gold-solana').innerText = data.solanaRecord ? `Tx: ${data.solanaRecord.txSignature} (Hash: ${data.reportHash.substring(0, 24)}...)` : 'Not submitted';
+          document.getElementById('gold-notes').innerText = analysis.notes.join(' | ');
+        }
+
+        if (data.attribution) {
+          document.getElementById('attribution-notice').innerText = data.attribution;
+        }
+      } catch (err) {
+        alert('Error running evaluation: ' + err.message);
+      } finally {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+      }
+    }
+
+    async function testWebhook() {
+      const urlInput = document.getElementById('webhook-url');
+      const resultSpan = document.getElementById('webhook-result');
+      resultSpan.innerText = 'Status: Dispatching...';
+
+      try {
+        const res = await fetch('/api/webhooks/test-dispatch', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ endpointUrl: urlInput.value })
+        });
+        const data = await res.json();
+        if (data.success) {
+          resultSpan.innerText = `Status: Delivered successfully (Attempts: ${data.deliveryResult.attempts})`;
+          resultSpan.className = 'text-xs text-emerald-400 font-mono';
+        } else {
+          resultSpan.innerText = `Status: Delivery failed (${data.error || 'Unknown error'})`;
+          resultSpan.className = 'text-xs text-red-400 font-mono';
+        }
+      } catch (err) {
+        resultSpan.innerText = `Status: Error (${err.message})`;
+        resultSpan.className = 'text-xs text-red-400 font-mono';
+      }
+    }
+
+    // Load initial health check
+    fetch('/health')
+      .then(res => res.json())
+      .then(data => {
+        if (data.attribution) {
+          document.getElementById('attribution-notice').innerText = data.attribution;
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
