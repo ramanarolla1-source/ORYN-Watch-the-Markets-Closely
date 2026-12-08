@@ -18,7 +18,11 @@ export class CoinGeckoConnector {
     };
 
     if (this.apiKey) {
-      headers['x-cg-pro-api-key'] = this.apiKey;
+      if (this.apiKey.startsWith('CG-')) {
+        headers['x-cg-demo-api-key'] = this.apiKey;
+      } else {
+        headers['x-cg-pro-api-key'] = this.apiKey;
+      }
     }
 
     this.client = axios.create({

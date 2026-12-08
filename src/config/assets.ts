@@ -35,7 +35,7 @@ export const ASSET_CASES: Record<'case_a_nvidia' | 'case_b_gold', AssetCase> = {
       name: 'NVIDIA Corporation Common Stock',
       symbol: 'NVDA',
       type: 'underlying_equity',
-      coingeckoId: 'nvidia-stock-reference', // Placeholder CoinGecko ID
+      coingeckoId: 'nvidia-ondo-tokenized-stock', // Live CoinGecko ID
       quoteCurrency: 'USD',
       baseUnit: 'share',
       marketVenue: 'NASDAQ'
@@ -45,7 +45,7 @@ export const ASSET_CASES: Record<'case_a_nvidia' | 'case_b_gold', AssetCase> = {
       name: 'Tokenized NVIDIA Stock',
       symbol: 'dNVDA', // Example placeholder symbol
       type: 'tokenized_equity',
-      coingeckoId: 'tokenized-nvidia', // Placeholder CoinGecko ID
+      coingeckoId: 'nvidia-dinari-tokenized-stock', // Live CoinGecko ID
       quoteCurrency: 'USD',
       baseUnit: 'token',
       issuer: 'Selected Token Issuer',
@@ -62,7 +62,7 @@ export const ASSET_CASES: Record<'case_a_nvidia' | 'case_b_gold', AssetCase> = {
       name: 'Gold Spot Reference',
       symbol: 'XAU',
       type: 'commodity_reference',
-      coingeckoId: 'tether-gold', // or gold spot reference ID
+      coingeckoId: 'pax-gold', // Live CoinGecko ID for troy oz gold
       quoteCurrency: 'USD',
       baseUnit: 'fine_troy_ounce', // 1 troy oz = 31.1034768 grams
       marketVenue: 'LBMA'
@@ -72,7 +72,7 @@ export const ASSET_CASES: Record<'case_a_nvidia' | 'case_b_gold', AssetCase> = {
       name: 'Gold-Backed Token',
       symbol: 'aGOLD',
       type: 'tokenized_commodity',
-      coingeckoId: 'gold-token', // Placeholder CoinGecko ID
+      coingeckoId: 'kinesis-gold', // Live CoinGecko ID for 1-gram gold token
       quoteCurrency: 'USD',
       baseUnit: 'gram', // Requires normalization against troy ounce
       issuer: 'Gold Token Issuer',
