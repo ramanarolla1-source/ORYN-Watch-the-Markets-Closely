@@ -7,10 +7,16 @@ const assets = (process.env.MONITOR_ASSETS || "nvdax,paxg")
 const intervalMs = config.monitorIntervalMinutes * 60_000;
 let stopping = false;
 let activeTimer;
+let resolveTimer;
 
 function waitForNextCycle() {
   return new Promise(resolve => {
-    activeTimer = setTimeout(resolve, intervalMs);
+    resolveTimer = resolve;
+    activeTimer = setTimeout(() => {
+      activeTimer = undefined;
+      resolveTimer = undefined;
+      resolve();
+    }, intervalMs);
   });
 }
 
@@ -39,6 +45,9 @@ function stop(signal) {
   stopping = true;
   console.log(`Received ${signal}; stopping ORYN worker after the current cycle.`);
   if (activeTimer) clearTimeout(activeTimer);
+  activeTimer = undefined;
+  if (resolveTimer) resolveTimer();
+  resolveTimer = undefined;
 }
 process.on("SIGINT", () => stop("SIGINT"));
 process.on("SIGTERM", () => stop("SIGTERM"));
