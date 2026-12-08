@@ -27,6 +27,9 @@ export function loadConfig(env = process.env) {
     webhookUrl: env.ORYN_WEBHOOK_URL || "",
     webhookSecret: env.ORYN_WEBHOOK_SECRET || "",
     reportRetentionHours: Number(env.REPORT_RETENTION_HOURS || 24),
-    monitorIntervalMinutes: Math.max(1, Number(env.MONITOR_INTERVAL_MINUTES || 60))
+    monitorIntervalMinutes: (() => {
+      const value = Number(env.MONITOR_INTERVAL_MINUTES || 60);
+      return Number.isFinite(value) && value >= 1 ? value : 60;
+    })()
   };
 }
