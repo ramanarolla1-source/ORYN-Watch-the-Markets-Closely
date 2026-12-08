@@ -10,7 +10,10 @@ export class CoinGeckoConnector {
   private client: AxiosInstance;
   private apiKey?: string;
 
-  constructor(baseURL: string = 'https://api.coingecko.com/api/v3', apiKey?: string) {
+  constructor(
+    baseURL: string = process.env.COINGECKO_API_BASE_URL || 'https://api.coingecko.com/api/v3',
+    apiKey?: string
+  ) {
     this.apiKey = apiKey || process.env.COINGECKO_API_KEY;
     
     const headers: Record<string, string> = {
@@ -18,7 +21,9 @@ export class CoinGeckoConnector {
     };
 
     if (this.apiKey) {
-      if (this.apiKey.startsWith('CG-')) {
+      if (baseURL.includes('pro-api.coingecko.com')) {
+        headers['x-cg-pro-api-key'] = this.apiKey;
+      } else if (this.apiKey.startsWith('CG-')) {
         headers['x-cg-demo-api-key'] = this.apiKey;
       } else {
         headers['x-cg-pro-api-key'] = this.apiKey;
