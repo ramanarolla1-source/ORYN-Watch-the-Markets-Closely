@@ -34,7 +34,7 @@ export class SolanaEvaluationClient {
       console.log(`Submitting evaluation record to Solana network (${this.rpcUrl})...`, record);
 
       // Simulate successful devnet transaction signature
-      const mockTxSignature = `5K${Math.random().toString(36.substring(2, 15))}${Math.random().toString(36).substring(2, 15)}`;
+      const mockTxSignature = `5K${Math.random().toString(36).substring(2, 15)}${Math.random().toString(36).substring(2, 15)}`;
 
       return {
         txSignature: mockTxSignature,
