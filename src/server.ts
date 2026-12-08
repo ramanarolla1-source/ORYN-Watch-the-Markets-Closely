@@ -189,6 +189,10 @@ app.post('/api/webhooks/test-dispatch', async (req: Request, res: Response) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`ORYN server running on port ${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`ORYN server running on port ${PORT}`);
+  });
+}
+
+export { app };
