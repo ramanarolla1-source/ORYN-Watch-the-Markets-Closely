@@ -11,7 +11,7 @@ export class CoinGeckoConnector {
   private apiKey?: string;
 
   constructor(
-    baseURL: string = process.env.COINGECKO_API_BASE_URL || 'https://api.coingecko.com/api/v3',
+    baseURL: string = process.env.COINGECKO_API_BASE_URL || 'https://pro-api.coingecko.com/api/v3',
     apiKey?: string
   ) {
     this.apiKey = apiKey || process.env.COINGECKO_API_KEY;
@@ -21,17 +21,19 @@ export class CoinGeckoConnector {
     };
 
     if (this.apiKey) {
-      if (baseURL.includes('pro-api.coingecko.com')) {
-        headers['x-cg-pro-api-key'] = this.apiKey;
-      } else if (this.apiKey.startsWith('CG-')) {
-        headers['x-cg-demo-api-key'] = this.apiKey;
-      } else {
-        headers['x-cg-pro-api-key'] = this.apiKey;
-      }
+      headers['x-cg-pro-api-key'] = this.apiKey;
+    }
+
+    let resolvedBaseURL = baseURL;
+    if (resolvedBaseURL.includes('api.coingecko.com') && !resolvedBaseURL.includes('pro-api.coingecko.com')) {
+      resolvedBaseURL = resolvedBaseURL.replace('api.coingecko.com', 'pro-api.coingecko.com');
+    }
+    if (!resolvedBaseURL.includes('coingecko.com')) {
+      resolvedBaseURL = 'https://pro-api.coingecko.com/api/v3';
     }
 
     this.client = axios.create({
-      baseURL,
+      baseURL: resolvedBaseURL,
       headers,
       timeout: 10000,
     });
@@ -92,6 +94,6 @@ export class CoinGeckoConnector {
    * Mandatory CoinGecko data attribution string
    */
   getAttributionNotice(): string {
-    return 'Data provided by CoinGecko (https://www.coingecko.com). Used under API terms and conditions.';
+    return 'Data by Coingecko API';
   }
 }

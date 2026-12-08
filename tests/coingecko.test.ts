@@ -1,29 +1,22 @@
 /**
- * Unit tests for CoinGeckoConnector API key and base URL header logic
+ * Unit tests for CoinGeckoConnector API key, base URL, and attribution logic
  */
 
 import { CoinGeckoConnector } from '../src/connectors/coingecko';
 
-describe('CoinGeckoConnector Header & BaseURL Logic', () => {
-  test('uses x-cg-demo-api-key for api.coingecko.com when API key starts with CG-', () => {
-    const connector = new CoinGeckoConnector('https://api.coingecko.com/api/v3', 'CG-testdemoapikey123');
-    // Access private client headers via any cast
-    const headers = (connector as any).client.defaults.headers;
-    expect(headers['x-cg-demo-api-key']).toBe('CG-testdemoapikey123');
-    expect(headers['x-cg-pro-api-key']).toBeUndefined();
-  });
-
-  test('uses x-cg-pro-api-key for pro-api.coingecko.com even when API key starts with CG-', () => {
-    const connector = new CoinGeckoConnector('https://pro-api.coingecko.com/api/v3', 'CG-testproapikey123');
-    const headers = (connector as any).client.defaults.headers;
-    expect(headers['x-cg-pro-api-key']).toBe('CG-testproapikey123');
+describe('CoinGeckoConnector Pro API & Attribution Logic', () => {
+  test('always uses pro-api.coingecko.com baseURL and x-cg-pro-api-key header even with CG- prefix', () => {
+    const connector = new CoinGeckoConnector('https://api.coingecko.com/api/v3', 'CG-testkey123');
+    const clientConfig = (connector as any).client.defaults;
+    const headers = clientConfig.headers;
+    
+    expect(clientConfig.baseURL).toBe('https://pro-api.coingecko.com/api/v3');
+    expect(headers['x-cg-pro-api-key']).toBe('CG-testkey123');
     expect(headers['x-cg-demo-api-key']).toBeUndefined();
   });
 
-  test('uses x-cg-pro-api-key for api.coingecko.com when API key does not start with CG-', () => {
-    const connector = new CoinGeckoConnector('https://api.coingecko.com/api/v3', 'pro_key_abc123');
-    const headers = (connector as any).client.defaults.headers;
-    expect(headers['x-cg-pro-api-key']).toBe('pro_key_abc123');
-    expect(headers['x-cg-demo-api-key']).toBeUndefined();
+  test('returns "Data by Coingecko API" for attribution notice', () => {
+    const connector = new CoinGeckoConnector();
+    expect(connector.getAttributionNotice()).toBe('Data by Coingecko API');
   });
 });
