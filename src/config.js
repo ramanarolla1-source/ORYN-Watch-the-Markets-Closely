@@ -26,6 +26,7 @@ export function loadConfig(env = process.env) {
     baseUrl: (env.CG_BASE_URL || "https://pro-api.coingecko.com/api/v3").replace(/\/$/, ""),
     webhookUrl: env.ORYN_WEBHOOK_URL || "",
     webhookSecret: env.ORYN_WEBHOOK_SECRET || "",
-    reportRetentionHours: Number(env.REPORT_RETENTION_HOURS || 24)
+    reportRetentionHours: Number(env.REPORT_RETENTION_HOURS || 24),
+    monitorIntervalMinutes: Math.max(1, Number(env.MONITOR_INTERVAL_MINUTES || 60))
   };
 }
