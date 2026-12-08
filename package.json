@@ -1,0 +1,37 @@
+{
+  "name": "oryn-market-monitoring",
+  "version": "1.0.0",
+  "description": "ORYN — Subscription-based market-monitoring Webhook service with CoinGecko and Solana integration",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "ts-node src/server.ts",
+    "test": "jest"
+  },
+  "keywords": [
+    "coingecko",
+    "solana",
+    "market-monitoring",
+    "webhook",
+    "tokenized-assets"
+  ],
+  "author": "ORYN Contributors",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@solana/web3.js": "^1.95.8",
+    "axios": "^1.7.9",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.10.2",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.2.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.2"
+  }
+}
