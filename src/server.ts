@@ -6,6 +6,7 @@
 
 import express, { Request, Response } from 'express';
 import dotenv from 'dotenv';
+import path from 'path';
 import { ASSET_CASES } from './config/assets';
 import { CoinGeckoConnector } from './connectors/coingecko';
 import { NvidiaStockAnalyzer } from './analytics/caseA_nvidia';
@@ -18,11 +19,16 @@ dotenv.config();
 
 const app = express();
 app.use(express.json());
-app.use(express.static('public'));
+app.use(express.static(path.resolve(process.cwd(), 'public')));
 
 const PORT = process.env.PORT || 3000;
 const coingecko = new CoinGeckoConnector();
 const solanaClient = new SolanaEvaluationClient();
+
+// Root route serving public/index.html
+app.get('/', (req: Request, res: Response) => {
+  res.sendFile(path.resolve(process.cwd(), 'public', 'index.html'));
+});
 
 // Health check endpoint
 app.get('/health', (req: Request, res: Response) => {

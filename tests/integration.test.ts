@@ -84,6 +84,12 @@ describe('API Integration Tests', () => {
     expect(response.data.attribution).toBeDefined();
   });
 
+  test('GET / serves index.html', async () => {
+    const response = await axios.get(`${baseUrl}/`);
+    expect(response.status).toBe(200);
+    expect(response.data).toContain('ORYN');
+  });
+
   test('POST /api/monitor/nvidia returns Case A NVIDIA analysis and report', async () => {
     const response = await axios.post(`${baseUrl}/api/monitor/nvidia`, {
       underlyingBaseline: 125.00,
