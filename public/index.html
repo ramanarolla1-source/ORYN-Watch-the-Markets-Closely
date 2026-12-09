@@ -294,7 +294,7 @@
         const res = await fetch('/api/webhooks/test-dispatch', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ endpointUrl: urlInput.value })
+          body: JSON.stringify({ endpointUrl: window.location.origin + "/api/webhooks/receiver"})
         });
         const data = await res.json();
         if (data.success) {
