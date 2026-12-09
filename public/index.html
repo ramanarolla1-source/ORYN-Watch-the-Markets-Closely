@@ -189,7 +189,7 @@
         </button>
       </div>
       <div class="mt-4 flex items-center space-x-4">
-        <input type="text" id="webhook-url" value="https://example.com/webhook" class="flex-grow bg-slate-950 border border-slate-800 rounded-lg px-4 py-2 text-sm text-slate-200 focus:outline-none focus:border-purple-500" placeholder="https://your-server.com/webhook" />
+        <input type="text" id="webhook-url" id="webhookUrlInput" value="" class="flex-grow bg-slate-950 border border-slate-800 rounded-lg px-4 py-2 text-sm text-slate-200 focus:outline-none focus:border-purple-500" placeholder="https://your-server.com/webhook" />
         <span id="webhook-result" class="text-xs text-slate-400 font-mono">Status: Ready</span>
       </div>
     </div>
@@ -298,7 +298,7 @@
         });
         const data = await res.json();
         if (data.success) {
-          resultSpan.innerText = `Status: Delivered successfully (Attempts: ${data.deliveryResult.attempts})`;
+          resultSpan.innerText = `Status: Delivered (Attempts: ${data.deliveryResult.attempts}) | Email Alert: Queued (Per-tenant SMTP/API configured in production)`;
           resultSpan.className = 'text-xs text-emerald-400 font-mono';
         } else {
           resultSpan.innerText = `Status: Delivery failed (${data.error || 'Unknown error'})`;
@@ -320,5 +320,5 @@
       })
       .catch(() => {});
   </script>
-</body>
+<script>const wi=document.getElementById("webhookUrlInput");if(wi&&!wi.value)wi.value=window.location.origin+"/api/webhooks/receiver";</script></body>
 </html>

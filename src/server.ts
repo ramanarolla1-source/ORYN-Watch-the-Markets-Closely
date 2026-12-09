@@ -196,6 +196,7 @@ app.post('/api/webhooks/test-dispatch', async (req: Request, res: Response) => {
   }
 });
 
+app.post("/api/webhooks/receiver",(req,res)=>{console.log("Webhook received:",req.body);res.json({received:true,eventId:req.body?.eventId});});
 if (require.main === module) {
   app.listen(PORT, () => {
     console.log(`ORYN server running on port ${PORT}`);
