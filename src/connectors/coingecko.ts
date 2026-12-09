@@ -65,7 +65,7 @@ export class CoinGeckoConnector {
         throw new Error(`No CoinGecko data found for id: ${coingeckoId}`);
       }
 
-      const price = data[quoteCurrency];
+      const price = data[quoteCurrency.toLowerCase()];
       const sourceTimestamp = data.last_updated_at
         ? new Date(data.last_updated_at * 1000).toISOString()
         : new Date().toISOString();
@@ -81,7 +81,7 @@ export class CoinGeckoConnector {
         unit,
         sourceTimestamp,
         retrievalTimestamp: now,
-        volume24h: data[`${quoteCurrency}_24h_vol`],
+        volume24h: data[`${quoteCurrency.toLowerCase()}_24h_vol`],
         freshnessStatus: 'fresh'
       };
     } catch (error: any) {

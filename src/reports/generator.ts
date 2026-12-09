@@ -20,7 +20,7 @@ export interface EvaluationReport {
 }
 
 export class ReportGenerator {
-  private static storagePath = process.env.REPORT_STORAGE_PATH || './data/reports';
+  private static storagePath = process.env.REPORT_STORAGE_PATH || (process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME ? "/tmp/data/reports" : "./data/reports");
 
   /**
    * Ensure storage directory exists
