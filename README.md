@@ -1,4 +1,24 @@
-# ORYN
+# ORYN � Watch the Markets Closely
+
+[![Netlify Status](https://api.netlify.com/api/v1/badges/29fb2373-1f6b-4e5e-8945-f939dc1e2050/deploy-status)](https://app.netlify.com/projects/oryn-watch-the-markets-closely/deploys)
+
+**Live MVP:** [https://oryn-watch-the-markets-closely.netlify.app](https://oryn-watch-the-markets-closely.netlify.app)
+
+## Overview
+ORYN is a market-monitoring and deterministic evaluation engine built with Node.js, Express, TypeScript, and Netlify Functions. It ingests live market telemetry via the CoinGecko Pro API, normalizes cross-asset pricing units, generates structured evaluation reports, and dispatches verifiable webhook alerts.
+
+## Key Capabilities
+- **Live Market Ingestion (CoinGecko Pro):** Real-time spot and historical pricing telemetry for equities/tokenized assets (Case A: NVIDIA) and commodities (Case B: Gold with troy-ounce unit normalization and spread calculation).
+- **Deterministic Evaluation & Proof Hashing:** Generates structured evaluation reports and cryptographic proof hashes suitable for verifiable audit trails.
+- **Serverless Webhook Dispatch:** End-to-end HTTP webhook delivery with retry tracking (`/api/webhooks/test-dispatch` ? `/api/webhooks/receiver`). Email alerts currently operate in sandbox queue mode (`Queued`) pending per-tenant SMTP/API credentials in production.
+
+## Architecture
+- **Frontend:** Vanilla HTML/CSS/JS dashboard served via Netlify CDN (`public/`)
+- **Backend / Serverless:** Express API wrapped with `serverless-http` and bundled via `esbuild` (`netlify/functions/api.ts`)
+- **Data & Reports:** Ephemeral serverless report generation in `/tmp/data/reports` (local fallback to `./data/reports`)
+
+---
+
 ### Watch the Markets Closely.
 
 ORYN is a **subscription-based market-monitoring Webhook service** built for the CoinGecko × Solana Long Tail: Analytics, Data & Media track. It monitors tokenized asset spreads, detects market anomalies, commits cryptographic evaluation hashes to the Solana blockchain, and dispatches signed event webhooks.
